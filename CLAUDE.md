@@ -8,7 +8,7 @@ Interactive Three.js walkthrough of Reis's two-storey house (Baku), built from h
 The plan photos and every room's size are in `docs/ROOMS.md` (plans in `docs/plans/`).
 The published tour is one self-contained page (three.js r149 from the jsDelivr CDN, procedural textures, no assets), built from `src/`:
 - `src/index.template.html` page shell and UI markup, `src/style.css` UI styles
-- `src/js/NN-*.js` the scene by area: `0x` setup/textures/materials/language/helpers, `1x` walls/floors/exterior/stair, `20` furniture pieces, `3x` ground-floor rooms, `4x` upper-floor rooms, `5x` lighting/time of day/rooms list, `6x` player/views/input/guided tour/step lights/loop
+- `src/js/NN-*.js` the scene by area: `0x` setup/textures/materials/language/helpers, `1x` walls/floors/exterior/stair, `20` furniture pieces, `3x` ground-floor rooms, `4x` upper-floor rooms, `5x` lighting/time of day/rooms list/screen effects, `6x` player/views/input/guided tour/step lights/loop
 - The js files are joined in file-name order into ONE classic `<script>`: they share one scope, so a file can use anything defined in an earlier one. Keep that order when adding a file.
 - `python3 tools/build.py` writes `build/index.html` (git-ignored). Every tool builds first, so just edit `src/` and run the checks.
 - Use `trail ask` / `trail skeleton src/js/<file>` to find code instead of reading whole files.
@@ -42,7 +42,7 @@ A studio is a small standalone page, under `studio/<room>/`, for trying colours 
 Activate the project venv first: `. .venv/bin/activate` (each new shell), so `python3` below has Playwright, Pillow and numpy. Without it, only `build.py`, `publish_prep.py`, `rooms.py`, `status.py` and the studio builds work.
 - `python3 tools/check.py` — furniture fit (overlaps, door swings, windows, wall cut-ins, 60 cm reachability), 17 walk tests, full guided-tour collision run.
 - `python3 tools/check.py --accept` — record current fit findings as known (only after reviewing them).
-- `python3 tools/render.py build/x.png "modern,15,x,z,yaw,pitch,y" ...` — 1–4 shots in one image; `"doll,1,tx,tz,dist"` for a top view.
+- `python3 tools/render.py build/x.png "modern,15,x,z,yaw,pitch,y" ...` — 1–4 shots in one image; `"doll,1,tx,tz,dist"` for a top view. For before/after comparisons in your own Playwright script, wait for `!tour.busy()` and throw away the first shot after page load: it is framed slightly wider than later shots of the same pose.
 - Walk tests live in `tools/walk.py` (`tests=[...]`); add one when a door or passage changes.
 - `python3 tools/rooms.py` — rewrites the room-size table in `docs/ROOMS.md` from `rooms[]`; `check.py` fails if it's stale.
 - `python3 tools/status.py` — commit plus the sha256 of the built working-copy and public pages; compare with `list_files` on the artifacts.
@@ -66,6 +66,7 @@ What the render does: clear window glass (`glass`), glowing `led`/`glow`, a ligh
 - Upper floor is built with `PARENT = upG; YOFF = 3.1` (y values inside stay floor-relative).
 - Helpers: `box`, `soft` (rounded), `cyl`, `sph`, `solid(x0,x1,z0,z1,y1)` collider, `wardrobe(axis,a0,a1,back,dir,seed)`, `chair(cx,cz,face)`, `curtains`, `plant`, `art`, `downlight`, `fill`.
 - Materials in `M.*`; four styles in `STY` (modern, scandi, lux, loft) recolour them. Style-specific pieces go in `SG.<style>` groups.
+- Screen effects (`53-effects.js`, WebGL 2 only): the scene is drawn untone-mapped into a half-float buffer, then ambient occlusion (contact shadows), a lamp glow and the ACES curve are applied in `fxRender()`. Settings in `FX` (`ao`, `bloom`, `lamp`, `n` samples, `rad` m). Materials with `toneMapped: false` get the curve undone in their shader, so they look as before; materials with `depthTest: false` stop writing depth. The quality fallback in `65-loop.js` drops to 8 samples, then turns the effects off. `tour.fx(false)` / `tour.fx(true, {ao: 0, dbg: 1})` from the console or Playwright: off, on with overrides, `dbg: 1` shows the occlusion buffer.
 - Rooms list `rooms[]` (labels, m², dollhouse targets), tour `ROUTE` with `ST(name, m², tip, lookX, lookZ)`; every new label/tip needs an Azerbaijani entry in the `AZ` dictionary.
 
 ## Current layout (Nov 2026)
