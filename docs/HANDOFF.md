@@ -3,7 +3,7 @@
 Read this at the start of a session, after `CLAUDE.md`. It holds what is live, what is waiting on Reis, and what was already decided or rejected, so nothing gets redone or re-asked.
 Keep it current: `docs/MAINTAINING.md` says which section to update for each kind of change.
 
-Last updated: 19 Dec 2026 (Blender stills added).
+Last updated: 20 Dec 2026 (screen effects on the working copy).
 
 ## 1. Start-of-session checklist (about 2 minutes)
 0. On the Mac, read `docs/MAC.md` first.
@@ -14,18 +14,18 @@ Last updated: 19 Dec 2026 (Blender stills added).
 5. Read **Pending** below. Answer what Reis asks; don't reopen settled items.
 
 ## 2. What is live right now
-Checked 19 Dec 2026 against commit `624646a` (`main`):
+Checked 20 Dec 2026 against commit `43c8af7` (branch `tour/screen-effects`):
 
 | | Version | Content |
 |---|---|---|
-| Working copy | `1797673136-ceb4` | built from `main` at `07ecd85`, sha256 `2e3fb10c…e54450` (updated 19 Dec 2026; the PR #9 build is in its version history). Link: https://claude.ai/artifact/1ZrJLsB7uP4sv5YGW3zBi3 |
+| Working copy | `1797714692-1a4c` | built from `tour/screen-effects` at `43c8af7`, sha256 `daacc3df…79f2d1` (20 Dec 2026). Link: https://claude.ai/artifact/1ZrJLsB7uP4sv5YGW3zBi3 |
 | Public tour | `1794941693-1b70` | sha256 `fd1a5366…41728d8`: **not built from this repo** (matches no branch). `main` builds the public page to `c10f3833…c718fe`; the next publish replaces the live page with it. Link Reis shares: https://claude.ai/artifact/PRgJ1V4VBxPi5dmDQ8ZKkt |
 | Backup | none | the old artifact returns "not found"; create a new one at the next publish |
 | Kitchen Preview | `1795645736-d40e` | sha256 `b3a00d85…cb90fc`: the build of closed PR #8 (kitchen from his reference photo) |
 | Living Room Colour Studio | `1795642989-760b` | sha256 `ac8b4d16…a6449`: from closed PR #6, source not on `main` |
 | Kitchen Colour Studio | `1795645945-0fe0` | sha256 `97fe2062…f73e75cf`: not built from `main` (`main` builds `bb765787…`, likely the closed "Your photo" preset). Republish from `main` if it's updated |
 
-Unpublished: nothing from `main` is waiting; the live pages hold changes that were dropped (see §5).
+Unpublished: screen effects (contact shadows, lamp glow; `src/js/53-effects.js`), on the working copy only, waiting for Reis to try it (also on his phone, for speed) and merge the PR. The live public page still holds changes that were dropped (see §5).
 
 ## 3. Pending (waiting on Reis)
 
