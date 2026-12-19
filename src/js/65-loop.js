@@ -13,10 +13,11 @@ function hud() {
 }
 let qN = 0, qSum = 0, qLevel = 0, qSkip = 90;
 function quality(raw) {      // step the resolution down if this machine cannot hold about 30 fps
-  if (qSkip > 0) { qSkip--; return; } if (qLevel > 1 || document.hidden || raw > .5) return;
+  if (qSkip > 0) { qSkip--; return; } if (qLevel > 2 || document.hidden || raw > .5) return;
   qSum += raw; if (++qN < 80) return; const avg = qSum / qN; qN = 0; qSum = 0; if (avg < .034) return; qLevel++;
   if (qLevel === 1) { renderer.setPixelRatio(1); resize(); }
-  else { sun.shadow.mapSize.set(1024, 1024); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } renderer.shadowMap.needsUpdate = true; }
+  else if (qLevel === 2) { FX.n = 8; sun.shadow.mapSize.set(1024, 1024); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } renderer.shadowMap.needsUpdate = true; }
+  else fxSetOn(false);       // still too slow: drop the screen effects
 }
 function tick(now) {
   const raw = (now - last) / 1000, dt = Math.max(0, Math.min(.05, raw)); last = now;
@@ -32,7 +33,7 @@ function tick(now) {
     if (trans.t >= 1) { trans = null; if (mode === 'walk') applyVis(false); }
   } else { camera.position.copy(P); camera.quaternion.copy(Q); if (camera.fov !== fov) { camera.fov = fov; camera.updateProjectionMatrix(); } }
   marker.position.set(player.x, player.y + .06, player.z); marker.rotation.y = player.yaw;
-  hud(); renderer.render(scene, camera);
+  hud(); fxRender();
   requestAnimationFrame(tick);
 }
 const langBtn = document.getElementById('langBtn');
@@ -46,8 +47,8 @@ function applyLang(l) {
   if (cardArgs && tcard.classList.contains('show')) showCard(cardArgs[0], cardArgs[1], cardArgs[2]);
 }
 langBtn.addEventListener('click', () => { applyLang(lang === 'az' ? 'en' : 'az'); langBtn.blur(); });
-applyStyle(styleFromHash() || 'modern'); applyVis(false); applyLang(lang);
-window.tour = { STEPS, stepLights, applyLang, startTour, tourState: () => tour, tourStep, ROUTE, music, sim: (yaw, n) => { player.yaw = yaw; keys.KeyW = true; for (let i = 0; i < n; i++) stepPlayer(.03); keys.KeyW = false; return { x: player.x, y: player.y, z: player.z }; }, setDollLevel, setTime: (t, now) => { timeTarget = t; tod.value = t; if (now) { timeCur = t; applyTime(); } }, busy: () => !!trans, player, orbit, setMode, setStyle: applyStyle, jumpTo: n => jumpTo(rooms.find(r => r.n === n)), rooms, colliders };
+applyStyle(styleFromHash() || 'modern'); applyVis(false); applyLang(lang); fxSetOn(true);
+window.tour = { STEPS, stepLights, applyLang, startTour, tourState: () => tour, tourStep, ROUTE, music, sim: (yaw, n) => { player.yaw = yaw; keys.KeyW = true; for (let i = 0; i < n; i++) stepPlayer(.03); keys.KeyW = false; return { x: player.x, y: player.y, z: player.z }; }, setDollLevel, setTime: (t, now) => { timeTarget = t; tod.value = t; if (now) { timeCur = t; applyTime(); } }, busy: () => !!trans, player, orbit, setMode, setStyle: applyStyle, jumpTo: n => jumpTo(rooms.find(r => r.n === n)), rooms, colliders, fx: (on, opt) => fxSetOn(on === undefined ? true : on, opt) };
 if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('600 58px "Barlow Condensed"'), document.fonts.load('500 36px Barlow')]).then(() => rooms.forEach(r => r.draw())).catch(() => { });
 requestAnimationFrame(tick);
 })();
