@@ -17,9 +17,11 @@ Checked 19 Dec 2026 against commit `624646a` (`main`):
 
 | | Version | Content |
 |---|---|---|
-| Working copy | none | the old artifact returns "not found". `main` builds to sha256 `2e3fb10c…e54450`; publish that to a new working copy at the next change |
+| Working copy | `1795647056-0e0e` | sha256 `4207dceb…cdb6ea`: the build of closed PR #9 (Loft kitchen redesign), **not `main`**. `main` builds to `2e3fb10c…e54450`; publish that at the next change |
 | Public tour | `1794941693-1b70` | sha256 `fd1a5366…41728d8`: **not built from this repo** (matches no branch). `main` builds the public page to `c10f3833…c718fe`; the next publish replaces the live page with it. Link Reis shares: https://claude.ai/artifact/PRgJ1V4VBxPi5dmDQ8ZKkt |
 | Backup | none | the old artifact returns "not found"; create a new one at the next publish |
+| Kitchen Preview | `1795645736-d40e` | sha256 `b3a00d85…cb90fc`: the build of closed PR #8 (kitchen from his reference photo) |
+| Living Room Colour Studio | `1795642989-760b` | sha256 `ac8b4d16…a6449`: from closed PR #6, source not on `main` |
 | Kitchen Colour Studio | `1795645945-0fe0` | sha256 `97fe2062…f73e75cf`: not built from `main` (`main` builds `bb765787…`, likely the closed "Your photo" preset). Republish from `main` if it's updated |
 
 Unpublished: nothing from `main` is waiting; the live pages hold changes that were dropped (see §5).

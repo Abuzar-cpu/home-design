@@ -24,9 +24,11 @@ The published tour is one self-contained page (three.js r149 from the jsDelivr C
 | What | Slug | Notes |
 |---|---|---|
 | Public tour | `b59b1dc7-6508-44b1-bab9-aca7d9fc5149` | title "Ground Floor 3D Tour", shared publicly: republish with `shared_live: "public"` and `artifact_title` |
-| Working copy | *none yet* | title "Ground Floor 3D Tour Working Copy" (that is the `<title>` in `src/index.template.html`). The old one (`1a8fe74b-…`) returns "not found" since 19 Dec 2026: create a new one from `build/index.html` at the next change and put its slug here |
+| Working copy | `04962ea6-db9c-49de-923a-cb353b63361c` | title "Ground Floor 3D Tour Working Copy" (that is the `<title>` in `src/index.template.html`). Link: https://claude.ai/artifact/1ZrJLsB7uP4sv5YGW3zBi3. The old slug `1a8fe74b-…` returns "not found" |
 | Backup (latest only) | *none yet* | retitle it "Ground Floor 3D Tour – Backup <date> (before <change>)" each time. The old one (`0ff45733-…`) returns "not found" since 19 Dec 2026: create a new one at the next publish |
 | Kitchen Colour Studio | `e54df07d-4824-4971-885c-7dffe1c02292` | a standalone furniture-colour picker for the kitchen (see "Object studios" below); not part of the publish flow above |
+| Living Room Colour Studio | `184bb646-d114-4440-8dfc-3445ac040a11` | from closed PR #6; its source is only in the backup bundle (see HANDOFF §5), not on `main` |
+| Kitchen Preview | `b040edb7-12a0-456b-8812-cdc5215173b0` | "Ground Floor 3D Tour – Kitchen Preview": a one-off preview of closed PR #8; not part of any flow |
 
 **`main` is the source of truth** (decided 19 Dec 2026). If a live artifact doesn't match a build from `main`, the next publish overwrites it; don't pull changes back from a live page.
 
