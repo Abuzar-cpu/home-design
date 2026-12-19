@@ -3,23 +3,26 @@
 Read this at the start of a session, after `CLAUDE.md`. It holds what is live, what is waiting on Reis, and what was already decided or rejected, so nothing gets redone or re-asked.
 Keep it current: `docs/MAINTAINING.md` says which section to update for each kind of change.
 
-Last updated: 26 Nov 2026.
+Last updated: 19 Dec 2026.
 
 ## 1. Start-of-session checklist (about 2 minutes)
 1. `git switch main && git pull`, then `trail build` (refreshes the code map; the cache is git-ignored). Check for open pull requests (`gh api repos/Abuzar-cpu/home-design/pulls --jq '.[].title'`): an unmerged one means its changes aren't on `main` yet, so ask Reis before stacking new work on it.
-2. Tooling, if this is a fresh machine: `pip install playwright pillow`, Chrome at `/usr/bin/google-chrome` (else `playwright install chromium` and change `CHROME` in `tools/common.py`), `npm install --prefix tools` for the local three.js. Node 18+.
-3. `python3 tools/status.py`, then `list_files` on the working copy and public artifacts. The sha256 values should match §2. If they don't, the working copy was changed outside this repo: read it with `read_artifact` and tell Reis before building on top.
+2. `. .venv/bin/activate` (every new shell). Tooling, if this is a fresh machine: `python3 -m venv .venv && .venv/bin/pip install playwright pillow numpy` (Ubuntu needs `python3-venv`; don't use Ubuntu's `python3-playwright`/`node-playwright`, their versions don't match), Chrome at `/usr/bin/google-chrome` (Google's `.deb`; else `playwright install chromium` and change `CHROME` in `tools/common.py`), `npm install --prefix tools` for the local three.js. Node 18+.
+3. `python3 tools/status.py`, then `list_files` on the working copy and public artifacts. The sha256 values should match §2. If they don't, the page was changed outside this repo: tell Reis. `main` is the source of truth, so the next publish overwrites it.
 4. `python3 tools/check.py` should print `fit: 0 new finding(s)`, `walk tests: 17/17 pass` and a tour line with `0 collision frames`.
 5. Read **Pending** below. Answer what Reis asks; don't reopen settled items.
 
 ## 2. What is live right now
+Checked 19 Dec 2026 against commit `624646a` (`main`):
+
 | | Version | Content |
 |---|---|---|
-| Working copy | `1794766798-59c7` | built from `src/` as of commit `374123f` (no tour changes since); sha256 `2e3fb10c…e54450` |
-| Public tour | `1794766934-ac7a` | same page with the public title; sha256 `c10f3833…c718fe`. Link Reis shares: https://claude.ai/artifact/PRgJ1V4VBxPi5dmDQ8ZKkt |
-| Backup | `1794766924-b2f8` | "Backup 15 Nov (before guest room changes)": the public page before the guest room/kitchen door publish |
+| Working copy | none | the old artifact returns "not found". `main` builds to sha256 `2e3fb10c…e54450`; publish that to a new working copy at the next change |
+| Public tour | `1794941693-1b70` | sha256 `fd1a5366…41728d8`: **not built from this repo** (matches no branch). `main` builds the public page to `c10f3833…c718fe`; the next publish replaces the live page with it. Link Reis shares: https://claude.ai/artifact/PRgJ1V4VBxPi5dmDQ8ZKkt |
+| Backup | none | the old artifact returns "not found"; create a new one at the next publish |
+| Kitchen Colour Studio | `1795645945-0fe0` | sha256 `97fe2062…f73e75cf`: not built from `main` (`main` builds `bb765787…`, likely the closed "Your photo" preset). Republish from `main` if it's updated |
 
-Working copy and public are identical: nothing unpublished.
+Unpublished: nothing from `main` is waiting; the live pages hold changes that were dropped (see §5).
 
 ## 3. Pending (waiting on Reis)
 
@@ -47,6 +50,7 @@ He sent a photo of under-stair pull-out storage with an oak handrail and spindle
 - **Performance ideas offered, not requested:** draw only the current floor, merge static meshes, throttle shadow refreshes.
 
 ## 5. Decided, so don't re-ask
+- **`main` is the source of truth** (19 Dec 2026). Changes that were published to the live pages but never committed are dropped; the next publish overwrites them. Pull requests #6–#9 were closed unmerged and every branch except `main` was deleted, on Reis's request: the living-room colour studio (#6), the kitchen studio "Your photo" preset (#7), and the two kitchen redesigns from his reference photo (#8) and on the Loft base (#9). Also deleted without a PR: `tools/readable-refactor` (documented every helper and furniture piece, added a code guide), `tour/upper-floor-proposal` (Loft-only style, rebuilt living/dining), `docs/upper-floor-sketch` (four-room left side for the upper floor). Their commits are kept in a git bundle on Reis's laptop (`~/home-design-deleted-branches.bundle`, refs `refs/deleted/<branch>`); restore one with `git fetch <bundle> refs/deleted/<branch>:<branch>`. Don't rebuild any of them unless he asks.
 - Built a Kitchen Colour Studio (26 Nov): a standalone page, separate from the tour's own publish flow, for trying furniture colours one piece at a time — cabinets, counters, island, stools, table, fridge, oven/hob, hardware — starting from any of the 4 styles. Link: https://claude.ai/artifact/VKJK7WgLMLrHKpbrbfuXV3 (slug `e54df07d-4824-4971-885c-7dffe1c02292`, see CLAUDE.md "Object studios"). Nothing from it is wired back into the house yet; its "Copy colours" button exports a `{materialKey: hex}` snippet for that.
 - Ground floor: kitchen and guest/study swapped versus the paper plan (his first change).
 - Styles: Modern, Scandinavian, Warm luxury, Loft, with a switch. He asked whether Loft-only would be easier; told him it barely saves work and he kept all four.
