@@ -46,6 +46,17 @@ Activate the project venv first: `. .venv/bin/activate` (each new shell), so `py
 - Uses Playwright with `/usr/bin/google-chrome` (swiftshader). `tools/common.py` builds `build/test.html` with local three.js (`npm install --prefix tools` if missing).
 - Full `check.py` takes about 36 s, one `render.py` shot about 28 s.
 
+## Photoreal stills (Blender)
+Three steps, run from the repo root (venv active for the first):
+1. `python3 tools/export_gltf.py [build/house.glb] [--style modern] [--level 0|1|all]` — saves the scene as glTF from the tour's own code (about 15 s), so it never drifts from `src/`. Materials keep their `M.*` names; sky dome, halos, labels, stars and lights are left out. `--level 0` drops the upper floor and roof.
+2. `python3 -I tools/fetch_assets.py` — once per machine, and again when `tools/assets.json` changes: downloads the Poly Haven (CC0) models, fabric texture and HDRI into `~/.cache/home-design-assets` (not the repo), md5-checked; files already there are skipped.
+3. `<blender> -b -P tools/blender_render.py -- --cam living-wide [--res 1920x1080] [--samples 256] [--exposure 1.4] [--sun 18,-70] [--device auto|cpu] [--no-assets] [--save-blend]` — Cycles render to `build/render/<cam>.png`. Cameras live in `CAMS` at the top of the script, in tour coordinates.
+
+What the render does: clear window glass (`glass`), glowing `led`/`glow`, a light portal on every window pane, a sun lamp (`--sun` elevation,azimuth; azimuth 0 = from the rear wall, negative = from the outside wall), and everything in `tools/assets.json`: tour pieces removed by box (optionally by material), real models placed at real size, the fabric texture on `sofa`/`cushion` (tinted by the style colour), the tour's own garden removed and the HDRI photo (`pretoria_gardens`) as the window view and sky light. `--no-assets` renders the plain tour under a generated sky. `--save-blend` also writes the `.blend`.
+
+- **Where to render:** the M5 Mac. `--device auto` picks Metal there (GPU + hardware ray tracing) and is expected to be 5–15× faster than this laptop. Blender on the Mac: `/Applications/Blender.app/Contents/MacOS/Blender`. On the Linux laptop use the official build (`~/.local/opt/blender-5.0.1-linux-x64`, linked as `~/.local/bin/blender-official`): Ubuntu's `blender` package has no OpenImageDenoise. The laptop renders on the CPU only (Cycles can't use Iris Xe): a 960×540 preview at 32 samples takes about 20 s, a 1920×1080 still at 256 samples about 10 min.
+- **Swapping furniture:** add a `remove` box and a `place` entry to the room in `tools/assets.json` (ids from polyhaven.com/models, real size, `yaw` 0 = front faces +z), run `fetch_assets.py`, preview at 960×540 / 32 samples, then render the final.
+
 ## Model conventions (in `src/js/`)
 - Metres. x 0–8.6 (gridlines 1→5), z 0–11.9 (rear wall A at z 0 → front F at 11.9; porch/balcony to 13.6). Ceiling H 2.8, upper floor at y 3.1, 18 risers.
 - Exterior walls 0.4 m, interior 0.2 m. `wall(axis, t0, t1, a0, a1, ops)`: axis 'x' runs along x and is t0..t1 thick in z; ops are `win(a0,a1,out,{sill,head,frost})`, `door(a0,a1,hinge,swing)`, `{kind:'cased'}` openings.
