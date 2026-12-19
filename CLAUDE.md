@@ -23,9 +23,11 @@ The published tour is one self-contained page (three.js r149 from the jsDelivr C
 | What | Slug | Notes |
 |---|---|---|
 | Public tour | `b59b1dc7-6508-44b1-bab9-aca7d9fc5149` | title "Ground Floor 3D Tour", shared publicly: republish with `shared_live: "public"` and `artifact_title` |
-| Working copy | `1a8fe74b-573a-4211-b385-1c3cd115d5dd` | title "Ground Floor 3D Tour Working Copy" (that is the `<title>` in `src/index.template.html`) |
-| Backup (latest only) | `0ff45733-d435-4ea1-875b-15ab9617a30b` | retitle it "Ground Floor 3D Tour – Backup <date> (before <change>)" each time |
+| Working copy | *none yet* | title "Ground Floor 3D Tour Working Copy" (that is the `<title>` in `src/index.template.html`). The old one (`1a8fe74b-…`) returns "not found" since 19 Dec 2026: create a new one from `build/index.html` at the next change and put its slug here |
+| Backup (latest only) | *none yet* | retitle it "Ground Floor 3D Tour – Backup <date> (before <change>)" each time. The old one (`0ff45733-…`) returns "not found" since 19 Dec 2026: create a new one at the next publish |
 | Kitchen Colour Studio | `e54df07d-4824-4971-885c-7dffe1c02292` | a standalone furniture-colour picker for the kitchen (see "Object studios" below); not part of the publish flow above |
+
+**`main` is the source of truth** (decided 19 Dec 2026). If a live artifact doesn't match a build from `main`, the next publish overwrites it; don't pull changes back from a live page.
 
 Publish flow: edit `src/` → `python3 tools/check.py` → `python3 tools/publish_prep.py` → publish `build/index.html` to the working copy → commit on a branch → open a pull request.
 When he says publish: copy the live public page into the backup artifact, publish `build/public.html` to the public artifact, then `list_files` both to confirm the sha256.
@@ -34,6 +36,7 @@ When he says publish: copy the live public page into the backup artifact, publis
 A studio is a small standalone page, under `studio/<room>/`, for trying colours on one room's furniture without the rest of the house — Reis asked for one for the kitchen first. It reuses the house's own `src/js/01-textures.js`, `02-materials.js`, `04-helpers.js`, `20-furniture-pieces.js`, the room's own `src/js/NN-*.js` (unmodified — a studio never forks that code, so it never drifts from the real room) and `50-lighting.js`, plus a studio-only `00-setup.js` (scene/camera globals) and `90-ui.js` (context walls/floor, orbit camera, click-to-identify, the colour panel). Build with `python3 tools/build_kitchen_studio.py` → `build/kitchen-studio.html`; publish that file to its own artifact (not one of the three above). Adding a studio for another room: copy the `studio/kitchen/` pattern, point a new `tools/build_<room>_studio.py` at that room's `src/js/NN-*.js`, and re-centre `CX`/`CZ` and the context walls in `00-setup.js`/`90-ui.js` on that room.
 
 ## Checks (run from the repo root; output is only what changed)
+Activate the project venv first: `. .venv/bin/activate` (each new shell), so `python3` below has Playwright, Pillow and numpy. Without it, only `build.py`, `publish_prep.py`, `rooms.py`, `status.py` and the studio builds work.
 - `python3 tools/check.py` — furniture fit (overlaps, door swings, windows, wall cut-ins, 60 cm reachability), 17 walk tests, full guided-tour collision run.
 - `python3 tools/check.py --accept` — record current fit findings as known (only after reviewing them).
 - `python3 tools/render.py build/x.png "modern,15,x,z,yaw,pitch,y" ...` — 1–4 shots in one image; `"doll,1,tx,tz,dist"` for a top view.
@@ -41,6 +44,7 @@ A studio is a small standalone page, under `studio/<room>/`, for trying colours 
 - `python3 tools/rooms.py` — rewrites the room-size table in `docs/ROOMS.md` from `rooms[]`; `check.py` fails if it's stale.
 - `python3 tools/status.py` — commit plus the sha256 of the built working-copy and public pages; compare with `list_files` on the artifacts.
 - Uses Playwright with `/usr/bin/google-chrome` (swiftshader). `tools/common.py` builds `build/test.html` with local three.js (`npm install --prefix tools` if missing).
+- Full `check.py` takes about 36 s, one `render.py` shot about 28 s.
 
 ## Model conventions (in `src/js/`)
 - Metres. x 0–8.6 (gridlines 1→5), z 0–11.9 (rear wall A at z 0 → front F at 11.9; porch/balcony to 13.6). Ceiling H 2.8, upper floor at y 3.1, 18 risers.
