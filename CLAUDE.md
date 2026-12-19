@@ -1,6 +1,7 @@
 # House 3D tour
 
 **Start here:** read `docs/HANDOFF.md` first. It has the start-of-session checklist, what is live, what is waiting on Reis (with build specs) and what was already decided or rejected.
+**On the Mac:** also read `docs/MAC.md` (setup, GPU rendering, what to do next).
 **Before you finish:** update the notes as `docs/MAINTAINING.md` says (which file, when, how), commit on a branch and open a pull request. Reis merges; never push to `main`.
 
 Interactive Three.js walkthrough of Reis's two-storey house (Baku), built from his floor-plan photos for buyers.
