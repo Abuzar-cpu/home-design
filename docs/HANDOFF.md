@@ -6,6 +6,7 @@ Keep it current: `docs/MAINTAINING.md` says which section to update for each kin
 Last updated: 19 Dec 2026 (Blender stills added).
 
 ## 1. Start-of-session checklist (about 2 minutes)
+0. On the Mac, read `docs/MAC.md` first.
 1. `git switch main && git pull`, then `trail build` (refreshes the code map; the cache is git-ignored). Check for open pull requests (`gh api repos/Abuzar-cpu/home-design/pulls --jq '.[].title'`): an unmerged one means its changes aren't on `main` yet, so ask Reis before stacking new work on it.
 2. `. .venv/bin/activate` (every new shell). Tooling, if this is a fresh machine: `python3 -m venv .venv && .venv/bin/pip install playwright pillow numpy` (Ubuntu needs `python3-venv`; don't use Ubuntu's `python3-playwright`/`node-playwright`, their versions don't match), Chrome at `/usr/bin/google-chrome` (Google's `.deb`; else `playwright install chromium` and change `CHROME` in `tools/common.py`), `npm install --prefix tools` for the local three.js. Node 18+. For photoreal stills: Blender 5.0.1 (on Linux the official tarball from download.blender.org in `~/.local/opt/`; on the Mac the normal app), then `python3 -I tools/fetch_assets.py` once (see `CLAUDE.md` "Photoreal stills"). On the Mac, Chrome at `/Applications/Google Chrome.app` is found automatically.
 3. `python3 tools/status.py`, then `list_files` on the working copy and public artifacts. The sha256 values should match §2. If they don't, the page was changed outside this repo: tell Reis. `main` is the source of truth, so the next publish overwrites it.
@@ -17,7 +18,7 @@ Checked 19 Dec 2026 against commit `624646a` (`main`):
 
 | | Version | Content |
 |---|---|---|
-| Working copy | `1795647056-0e0e` | sha256 `4207dceb…cdb6ea`: the build of closed PR #9 (Loft kitchen redesign), **not `main`**. `main` builds to `2e3fb10c…e54450`; publish that at the next change |
+| Working copy | `1797673136-ceb4` | built from `main` at `07ecd85`, sha256 `2e3fb10c…e54450` (updated 19 Dec 2026; the PR #9 build is in its version history). Link: https://claude.ai/artifact/1ZrJLsB7uP4sv5YGW3zBi3 |
 | Public tour | `1794941693-1b70` | sha256 `fd1a5366…41728d8`: **not built from this repo** (matches no branch). `main` builds the public page to `c10f3833…c718fe`; the next publish replaces the live page with it. Link Reis shares: https://claude.ai/artifact/PRgJ1V4VBxPi5dmDQ8ZKkt |
 | Backup | none | the old artifact returns "not found"; create a new one at the next publish |
 | Kitchen Preview | `1795645736-d40e` | sha256 `b3a00d85…cb90fc`: the build of closed PR #8 (kitchen from his reference photo) |
