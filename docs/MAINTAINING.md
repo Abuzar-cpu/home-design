@@ -7,6 +7,7 @@ The notes in this repo are how the next session picks up without re-reading old 
 |---|---|---|
 | `CLAUDE.md` | Stable rules: how Reis works, artifact slugs, publish flow, tools, model conventions, a short summary of the current layout | Rarely: when a rule, tool, convention or the overall layout changes |
 | `docs/HANDOFF.md` | Session state: what is live (versions, sha256), what is pending (with build specs), builder/plan items, decisions not to re-ask, working style | Every session that changes something |
+| `docs/MAC.md` | Mac setup, GPU rendering, and the next Blender steps for a session on the M5 Mac | When the Mac setup or the render to-do list changes |
 | `docs/MAINTAINING.md` | This guide | When the way of working changes |
 | `README.md` | What the project is, for someone opening it on GitHub | Only when a visible feature is added or removed |
 | `docs/ROOMS.md` + `docs/plans/` | Reis's plan photos, how the plan maps to the model, where the tour differs from the paper plan, and the room-size table | Table: run `python3 tools/rooms.py` whenever `rooms[]` changes. Text: when a room is added, split, merged or swapped, or he sends a new plan photo |
